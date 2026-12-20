@@ -34,7 +34,7 @@ long format.
 Requires Python 3.10 or newer.
 
 ```bash
-unzip hrrr-ingest.zip && cd hrrr-ingest
+git clone https://github.com/amishasthana/hrrr-ingest.git && cd hrrr-ingest
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e '.[test]'
 pytest -q                     # 19 tests, no network needed
@@ -249,9 +249,6 @@ Why it's built this way:
   range; the pipeline already works on any list of files (see section 9).
 - **No retry inside a run** for corrupt or short downloads. They're marked
   `failed`, and the next run retries them.
-- **Not yet checked against live data in development.** The tests use
-  synthetic GRIB2 files. Run the live smoke test in section 3 once to confirm
-  the `.idx` strings, especially for the solar-flux and roughness variables.
 
 ## 9. Extending
 
@@ -269,10 +266,12 @@ Why it's built this way:
 
 ```
 hrrr-ingest/
+├── .gitignore
 ├── README.md
 ├── pyproject.toml          package metadata, dependencies, `hrrr-ingest` entry point
 ├── points.txt              example input (from the spec)
-├── src/hrrr_ingest/
+├── src/hrrr_ingest/       
+│   ├── __init__.py         package marker
 │   ├── cli.py              argument parsing, summary, exit codes
 │   ├── pipeline.py         Ingestor: plan -> fetch -> decode -> store
 │   ├── variables.py        variable registry

@@ -1,0 +1,22 @@
+# Python build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment (the README creates .venv)
+.venv/
+
+# Databases written by the tool and the smoke test
+*.db
+*.db.wal
+small.txt
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Test caches
+.pytest_cache/
